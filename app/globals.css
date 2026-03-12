@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fdfbf7;
+  --fg: #2d2d2d;
+  --muted: #e5e0d8;
+  --accent: #ff4d4d;
+  --border: #2d2d2d;
+  --blue: #2d5da1;
+  --yellow: #fff9c4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-patrick), cursive;
+  background-color: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  background-image: radial-gradient(var(--muted) 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 100vh;
+}
+
+/* Wavy underline for headings */
+.wavy-underline {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+/* Dashed circle overlay */
+.dashed-circle {
+  position: relative;
+}
+
+.dashed-circle::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 2px dashed var(--border);
+  border-radius: 50%;
+  opacity: 0.3;
+}
+
+/* Tape decoration */
+.tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 80px;
+  height: 24px;
+  background-color: rgba(180, 180, 180, 0.4);
+  border-radius: 2px;
+}
+
+/* Thumbtack pin */
+.tack {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  box-shadow: 1px 1px 0 var(--border);
+}
+
+/* Speech bubble tail */
+.speech-bubble-tail {
+  position: absolute;
+  bottom: -16px;
+  left: 24px;
+  width: 0;
+  height: 0;
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-top: 16px solid white;
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Active nav link underline */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Button transitions */
+.btn-primary,
+.btn-secondary {
+  transition: all 0.2s ease;
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: rotate(0.5deg);
+  box-shadow: 8px 8px 0px 0px #2d2d2d;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 5px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border);
+}
+
+/* Mark highlight */
+mark {
+  background-color: var(--yellow);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+/* Exclamation mark animation */
+.exclaim {
+  display: inline-block;
+  animation: exclaim-pulse 2s ease-in-out infinite;
+}
+
+@keyframes exclaim-pulse {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+/* Bounce animation for fun facts */
+@keyframes bounce-gentle {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+.bounce-gentle {
+  animation: bounce-gentle 3s ease-in-out infinite;
+}
+
+/* Decorative circle bounce */
+@keyframes circle-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.1);
+  }
+}
+
+.circle-bounce {
+  animation: circle-bounce 4s ease-in-out infinite;
+}
+
+/* Timeline connector */
+.timeline-connector {
+  position: absolute;
+  left: 7px;
+  top: 24px;
+  bottom: 0;
+  width: 2px;
+  border-left: 2px dashed var(--border);
+}
